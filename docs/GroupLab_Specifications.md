@@ -31,7 +31,7 @@ The game ends with a `VICTORY` or `DEFEAT` banner.
 1. `Main.cpp` builds two 3-monster `Player` rosters ("Player" and "Computer") covering all three types, with damage, Corrupt (damage over time), and self-heal moves. It then gives ownership of both to `GameState`, which stores them in a `HashTable`.
 2. Each round, the player chooses an attack or a switch.
 3. `AIDecisionTree::chooseBestAction` copies the board into value-type `SimState` structs, searches 3 plies ahead with minimax, frees its tree nodes, and returns the computer's best action.
-4. Switches happen first. Then the `TurnHeap` hands out the remaining attackers from fastest to slowest (ties go to the player) and skips any monster knocked out earlier in the round.
+4. Switches happen first. Then `TurnHeap::rebuild` loads every live monster on both teams, and the heap hands them out from fastest to slowest (ties go to the player). Only the two monsters attacking this round act; anything else, or any monster knocked out earlier in the round, is skipped.
 5. Attacks apply a 1.25x type bonus (Crypto beats Mythos, Mythos beats Mono, Mono beats Crypto), plus any Corrupt or heal effect.
 6. At the end of the round, Corrupt damage ticks and knocked-out monsters are replaced from the bench.
 7. Play repeats until `GameState::isOver` finds a team with no monsters left.
@@ -177,6 +177,7 @@ All three members contributed through feature branches, pull requests, reviews, 
 | Nov 30 – Dec 2 | `Monster`, `Move`, `Player` and `test_monster.cpp` (PR #7); `MoveStack`/`MoveHistory` and `test_stack.cpp` (PR #8) |
 | Dec 3 | Integration: `AIDecisionTree`, `Main.cpp` battle loop and header conflict resolution (PR #9); `test_ai.cpp` (PR #10) |
 | Dec 4 | README written. These three commits were made directly on `main` by mistake rather than through a pull request; every other change went through a PR |
+| Dec 6 | `TurnHeap::rebuild` wired into the battle loop and Creative Final Feature documentation added (PR #11) |
 
 **Major changes from the proposal:**
 

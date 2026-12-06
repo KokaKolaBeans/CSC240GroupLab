@@ -1,0 +1,18 @@
+# Build output
+*.o
+*.obj
+*.exe
+*.out
+*.dSYM/
+battle
+test_hashtable
+test_gamestate
+test_turnheap
+test_monster
+test_stack
+test_ai
+
+# Editor / OS files
+.vscode/
+.DS_Store
+Thumbs.db

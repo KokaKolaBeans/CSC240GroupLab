@@ -1,4 +1,5 @@
 // Author: Kazim
+#include <cstdlib>
 #include <iomanip>
 #include <iostream>
 #include <string>
@@ -186,6 +187,18 @@ std::string describeMove(const Move &mv)
     return desc;
 }
 
+// Pre:  none.
+// Post: If std::cin has reached end of input (Ctrl+D / Ctrl+Z), prints a message and ends the
+//       program; otherwise does nothing. Keeps the input loops from re-prompting forever.
+void exitIfInputClosed()
+{
+    if (std::cin.eof())
+    {
+        std::cout << "\nInput closed. Exiting game.\n";
+        std::exit(0);
+    }
+}
+
 int promptSwitchSlot(Player *side, int currentSlot = -1)
 {
     std::cout << "\nSelect a monster to send out:\n";
@@ -214,6 +227,7 @@ int promptSwitchSlot(Player *side, int currentSlot = -1)
             if (!side->getMonster(slot)->isKO() && slot != currentSlot)
                 return slot;
         }
+        exitIfInputClosed();
         std::cin.clear();
         std::cin.ignore(10000, '\n');
         std::cout << "Invalid choice. Pick a healthy bench monster.\n";
@@ -312,6 +326,7 @@ int main()
             std::cout << "> ";
             if (std::cin >> menuChoice && (menuChoice == 1 || (menuChoice == 2 && canSwitch)))
                 break;
+            exitIfInputClosed();
             std::cin.clear();
             std::cin.ignore(10000, '\n');
             std::cout << "Enter 1" << (canSwitch ? " or 2" : "") << ".\n";
@@ -337,6 +352,7 @@ int main()
                     playerChoiceIndex--;
                     break;
                 }
+                exitIfInputClosed();
                 std::cin.clear();
                 std::cin.ignore(10000, '\n');
                 std::cout << "Pick a move number (1-" << pActive->getMoveCount() << ").\n";

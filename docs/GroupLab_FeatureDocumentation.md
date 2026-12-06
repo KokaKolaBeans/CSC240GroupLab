@@ -1,6 +1,8 @@
 # Group Lab Feature Documentation: Speed-Based Turn Order (TurnHeap)
 
-> DRAFT written by Claude Code for Adrian to edit (logged in `docs/AIDisclosure.md`). Rewrite it in your own words before you export `GroupLab_FeatureDocumentation.pdf`. Fill in the transcript citation in Q2 once the group AI transcript is in `docs/`.
+**Team:** Adrian Frimpong, Dhun Patel, Kazim Zaidi
+
+**Repository:** https://github.com/KokaKolaBeans/CSC240GroupLab
 
 ## 1. What feature did you add?
 
@@ -10,7 +12,7 @@ This makes speed a real stat: a fast monster with a weaker move can knock out a 
 
 ## 2. What concept from the AI conversation made it possible?
 
-Rebuilding the heap every round instead of keeping one heap for the whole battle. <!-- TODO: cite the transcript section once it's in docs/ -->
+Rebuilding the heap every round instead of keeping one heap for the whole battle. In our Group AI Learning Transcript (Nov 29, exchange 5), we asked whether a turn-order heap would interfere with undo/redo or the AI tree. The AI pointed out that undoing a turn would mean "un-popping" the heap, and offered two options: re-insert the undone actor, or rebuild the small heap from the active, non-KO'd monsters at the start of each round. In exchange 6 we chose the rebuild, because reversing heap pops on undo was more bug-prone.
 
 Monsters' state changes between rounds: they get knocked out, get switched in or out, and take corruption damage. A heap built once would hold stale entries. Rebuilding from the current rosters each round costs O(n log n) for at most 2 × `MAX_MONSTERS` monsters. In return, the heap always matches the battlefield, and `rebuild()` never puts a knocked-out monster in it. The loop then skips any monster that isn't attacking this round (it's on the bench, or its side used the turn to switch). It compares against the attackers recorded at the start of the round, so a monster sent in to replace a knocked-out one can't attack in the round it arrives.
 
